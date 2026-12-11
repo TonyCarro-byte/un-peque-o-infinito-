@@ -1,0 +1,81 @@
+.constellation-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.constellation-progress__stars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.constellation-progress__stars::before {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  left: 0.6rem;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(221, 169, 207, 0.18) 15%,
+    rgba(128, 100, 188, 0.24) 50%,
+    rgba(221, 169, 207, 0.18) 85%,
+    transparent
+  );
+}
+
+.constellation-progress__star {
+  position: relative;
+  z-index: 1;
+  width: 0.46rem;
+  height: 0.46rem;
+  background: rgba(244, 238, 232, 0.2);
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+  transition:
+    background 420ms var(--ease-out),
+    filter 420ms var(--ease-out),
+    scale 420ms var(--ease-out);
+}
+
+.constellation-progress__star--lit {
+  background: var(--color-rose);
+  filter: drop-shadow(0 0 0.35rem rgba(221, 169, 207, 0.75));
+  scale: 1.18;
+}
+
+.constellation-progress__text {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color 420ms var(--ease-out);
+}
+
+.constellation-progress--complete .constellation-progress__text {
+  color: var(--color-rose);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-progress__star,
+  .constellation-progress__text {
+    transition: none;
+  }
+}

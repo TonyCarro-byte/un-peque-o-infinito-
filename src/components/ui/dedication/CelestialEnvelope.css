@@ -1,0 +1,384 @@
+.celestial-envelope {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+  width: min(100%, 21rem);
+  padding: 0.5rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-warm-white);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celestial-envelope:disabled {
+  cursor: default;
+}
+
+.celestial-envelope:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 10px;
+  border-radius: 1rem;
+}
+
+/*
+ * Halo ambiental del sobre. El pulso vive en un pseudo-elemento para que GSAP
+ * pueda animar el contenedor durante la apertura sin pelearse con el CSS.
+ */
+.celestial-envelope__aura {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  z-index: 0;
+  width: 132%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(221, 169, 207, 0.26) 0%,
+    rgba(128, 100, 188, 0.2) 36%,
+    rgba(32, 22, 56, 0.08) 62%,
+    transparent 76%
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.celestial-envelope__aura::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 238, 232, 0.16) 0%,
+    rgba(221, 169, 207, 0.12) 42%,
+    transparent 72%
+  );
+  animation: envelope-breathe 7s ease-in-out infinite;
+}
+
+/* Destello breve que acompaña a la apertura del sobre. */
+.celestial-envelope__flash {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  z-index: 3;
+  width: 128%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 243, 0.95) 0%,
+    rgba(244, 238, 232, 0.5) 24%,
+    rgba(221, 169, 207, 0.26) 46%,
+    transparent 70%
+  );
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.celestial-envelope__float {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  animation: envelope-float 8s ease-in-out infinite;
+}
+
+.celestial-envelope__object {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.42;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--ease-out);
+}
+
+.celestial-envelope--opening {
+  pointer-events: none;
+}
+
+.celestial-envelope--opening .celestial-envelope__object {
+  transition: none;
+}
+
+@media (hover: hover) {
+  .celestial-envelope:hover:not(:disabled) .celestial-envelope__object {
+    transform: translateY(-4px);
+  }
+
+  .celestial-envelope:hover:not(:disabled) .celestial-envelope__cta {
+    border-color: rgba(221, 169, 207, 0.7);
+    box-shadow: 0 0 2rem rgba(221, 169, 207, 0.24);
+  }
+}
+
+.celestial-envelope:active:not(:disabled) .celestial-envelope__object {
+  transform: translateY(-1px) scale(0.994);
+}
+
+.celestial-envelope__shadow {
+  position: absolute;
+  right: 7%;
+  bottom: -8%;
+  left: 7%;
+  z-index: 0;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(8, 11, 25, 0.72) 0%,
+    rgba(8, 11, 25, 0.32) 46%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.celestial-envelope__back {
+  position: absolute;
+  inset: 5% 3% 7%;
+  z-index: 1;
+  border-radius: 0.4rem;
+  background: linear-gradient(155deg, #e9d4dd 0%, #d3b6c8 55%, #b894ae 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 231, 0.24),
+    0 1.2rem 2.6rem rgba(8, 11, 25, 0.42);
+}
+
+.celestial-envelope__peek {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  left: 8%;
+  z-index: 2;
+  display: grid;
+  gap: 0.5rem;
+  height: 62%;
+  padding: 12% 12% 0;
+  border: 1px solid rgba(216, 185, 139, 0.42);
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 250, 243, 0.98),
+      rgba(246, 233, 226, 0.98)
+    );
+  box-shadow: 0 -0.35rem 1.4rem rgba(8, 11, 25, 0.2);
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.celestial-envelope__peek-line {
+  width: 86%;
+  height: 1px;
+  background: rgba(101, 70, 94, 0.28);
+}
+
+.celestial-envelope__peek-line--short {
+  width: 58%;
+}
+
+.celestial-envelope__body {
+  position: absolute;
+  inset: 27% 3% 7%;
+  z-index: 3;
+  border-radius: 0.32rem;
+  background: linear-gradient(
+    160deg,
+    #fcf0e6 0%,
+    #f0dfe0 52%,
+    #dfc4d2 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 243, 0.8),
+    0 0.4rem 1rem rgba(8, 11, 25, 0.16);
+}
+
+.celestial-envelope__fold {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.celestial-envelope__fold--left {
+  bottom: 7%;
+  left: 3%;
+  width: 53%;
+  height: 64%;
+  clip-path: polygon(0 100%, 0 0, 100% 100%);
+  background: linear-gradient(145deg, #f7e6df 0%, #e3c8d5 100%);
+}
+
+.celestial-envelope__fold--right {
+  right: 3%;
+  bottom: 7%;
+  width: 53%;
+  height: 64%;
+  clip-path: polygon(100% 100%, 100% 0, 0 100%);
+  background: linear-gradient(215deg, #f7e6df 0%, #ddc0cf 100%);
+}
+
+.celestial-envelope__fold--bottom {
+  right: 3%;
+  bottom: 7%;
+  left: 3%;
+  z-index: 5;
+  height: 43%;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  background: linear-gradient(180deg, #f9ebe2 0%, #e7cdd8 100%);
+}
+
+.celestial-envelope__flap {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  z-index: 6;
+  width: 94%;
+  height: 56%;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(175deg, #fdf3ea 0%, #ecd5dc 58%, #d4aec2 100%);
+  filter: drop-shadow(0 2px 2px rgba(101, 70, 94, 0.2));
+  pointer-events: none;
+}
+
+.celestial-envelope__flap-face {
+  position: absolute;
+  inset: 0 0 2px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(
+    178deg,
+    rgba(255, 250, 243, 0.5) 0%,
+    rgba(255, 250, 243, 0) 44%
+  );
+}
+
+.celestial-envelope__seal {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  z-index: 7;
+  width: 19%;
+  max-width: 3.6rem;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.celestial-seal,
+.celestial-seal__svg {
+  display: block;
+  width: 100%;
+}
+
+.celestial-seal {
+  animation: seal-breathe 6s ease-in-out infinite;
+}
+
+.celestial-envelope__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(221, 169, 207, 0.38);
+  border-radius: var(--radius-pill);
+  background: rgba(32, 22, 56, 0.42);
+  color: var(--color-warm-white);
+  font-size: clamp(0.72rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 0 1.6rem rgba(128, 100, 188, 0.16);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.celestial-envelope__cta-arrow {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+@keyframes envelope-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes envelope-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes seal-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 30rem) {
+  .celestial-envelope {
+    width: min(100%, 16rem);
+    gap: 1rem;
+  }
+
+  .celestial-envelope__cta {
+    padding-inline: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (max-height: 34rem) and (min-width: 48rem) {
+  .celestial-envelope {
+    width: min(100%, 14rem);
+    gap: 0.8rem;
+  }
+
+  .celestial-envelope__cta {
+    min-height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-envelope__float,
+  .celestial-envelope__aura::before,
+  .celestial-seal {
+    animation: none;
+  }
+
+  .celestial-envelope__object,
+  .celestial-envelope__cta {
+    transition: none;
+  }
+
+  .celestial-envelope:hover:not(:disabled) .celestial-envelope__object,
+  .celestial-envelope:active:not(:disabled) .celestial-envelope__object {
+    transform: none;
+  }
+}

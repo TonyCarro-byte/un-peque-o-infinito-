@@ -1,0 +1,198 @@
+/*
+ * Luna creciente y detalles orbitales.
+ * El tamaño depende del contenedor: .welcome__moon define el ancho.
+ */
+
+.moon {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  animation: moon-float 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.moon__halo {
+  position: absolute;
+  inset: -68%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(244, 238, 232, 0.5) 0%,
+      rgba(221, 169, 207, 0.26) 24%,
+      rgba(128, 100, 188, 0.16) 46%,
+      transparent 68%
+    ),
+    radial-gradient(
+      circle at 42% 58%,
+      rgba(128, 100, 188, 0.22) 0%,
+      transparent 60%
+    );
+  opacity: 0.85;
+  animation: moon-breathe 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.moon__orbits {
+  position: absolute;
+  inset: -16%;
+  z-index: 1;
+  animation: moon-orbit-turn 140s linear infinite;
+  pointer-events: none;
+}
+
+.moon__orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(221, 169, 207, 0.26);
+  border-radius: 50%;
+  transform-origin: center;
+}
+
+.moon__orbit--outer {
+  transform: rotate(-18deg) scaleY(0.54);
+}
+
+.moon__orbit--inner {
+  inset: 14%;
+  border-color: rgba(128, 100, 188, 0.3);
+  transform: rotate(26deg) scaleY(0.62);
+}
+
+.moon__dot {
+  position: absolute;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-warm-white);
+  box-shadow: 0 0 0.5rem rgba(244, 238, 232, 0.85);
+  animation: moon-dot-glow 6s ease-in-out infinite;
+}
+
+/* Contrarresta la compresión vertical de la órbita para que el punto sea redondo. */
+.moon__orbit--outer .moon__dot {
+  transform: translate(-50%, -50%) scaleY(1.852);
+}
+
+.moon__orbit--inner .moon__dot {
+  transform: translate(-50%, -50%) scaleY(1.613);
+}
+
+.moon__dot--a {
+  top: 0;
+  left: 50%;
+}
+
+.moon__dot--b {
+  top: 75%;
+  left: 93.3%;
+  animation-delay: -2.4s;
+}
+
+.moon__dot--c {
+  top: 50%;
+  left: 100%;
+  width: 0.24rem;
+  height: 0.24rem;
+  animation-delay: -4.1s;
+}
+
+.moon__star {
+  position: absolute;
+  z-index: 3;
+  fill: var(--color-warm-white);
+  filter: drop-shadow(0 0 0.35rem rgba(244, 238, 232, 0.55));
+  animation: moon-star-twinkle 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.moon__star--large {
+  top: -7%;
+  right: 3%;
+  width: 9%;
+}
+
+.moon__star--small {
+  bottom: 3%;
+  left: -3%;
+  width: 5%;
+  opacity: 0.7;
+  animation-delay: -3.2s;
+}
+
+.moon__body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translateY(-1.5%) rotate(-0.4deg);
+  }
+
+  50% {
+    transform: translateY(1.5%) rotate(0.4deg);
+  }
+}
+
+@keyframes moon-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes moon-orbit-turn {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moon-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes moon-dot-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .moon__halo,
+  .moon__orbits,
+  .moon__star,
+  .moon__dot {
+    animation: none;
+  }
+}

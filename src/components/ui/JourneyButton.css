@@ -1,0 +1,110 @@
+.journey-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.85rem;
+  border: 1px solid rgba(221, 169, 207, 0.4);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    rgba(128, 100, 188, 0.42),
+    rgba(32, 22, 56, 0.6)
+  );
+  color: var(--color-warm-white);
+  font-family: var(--font-body);
+  font-size: clamp(0.78rem, 1.3vw, 0.88rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 2.5rem rgba(128, 100, 188, 0.2),
+    inset 0 0 1.5rem rgba(128, 100, 188, 0.12);
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.journey-button__label {
+  transform: translateY(0.02em);
+}
+
+.journey-button__arrow {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  transition: transform var(--transition-base);
+}
+
+@media (hover: hover) {
+  .journey-button:hover:not(:disabled) {
+    border-color: rgba(221, 169, 207, 0.72);
+    box-shadow:
+      0 0 3.25rem rgba(221, 169, 207, 0.28),
+      inset 0 0 1.75rem rgba(128, 100, 188, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .journey-button:hover:not(:disabled) .journey-button__arrow {
+    transform: translateX(3px);
+  }
+}
+
+.journey-button:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 4px;
+}
+
+.journey-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.journey-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.journey-button--ghost {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.4rem;
+  border-color: rgba(221, 169, 207, 0.22);
+  background: rgba(8, 11, 25, 0.25);
+  box-shadow: none;
+  font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+}
+
+@media (hover: hover) {
+  .journey-button--ghost:hover:not(:disabled) {
+    border-color: rgba(221, 169, 207, 0.5);
+    background: rgba(32, 22, 56, 0.45);
+    box-shadow: 0 0 2rem rgba(128, 100, 188, 0.18);
+  }
+}
+
+@media (max-height: 34rem) {
+  .journey-button {
+    min-height: 2.75rem;
+    padding-block: 0.6rem;
+  }
+}
+
+/*
+ * Con movimiento reducido se conservan los cambios de color y borde, pero se
+ * eliminan los desplazamientos y escalados de hover y pulsación.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .journey-button:hover:not(:disabled),
+  .journey-button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .journey-button:hover:not(:disabled) .journey-button__arrow {
+    transform: none;
+  }
+}

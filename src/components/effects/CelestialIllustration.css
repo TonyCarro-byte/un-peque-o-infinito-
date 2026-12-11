@@ -1,0 +1,111 @@
+.celestial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.celestial__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.celestial__trajectory {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.celestial__breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestial-breathe 12s ease-in-out infinite;
+}
+
+.celestial__pulse,
+.celestial__star-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestial-pulse 7s ease-in-out infinite;
+}
+
+.celestial__star-pulse {
+  animation-duration: 9s;
+}
+
+.celestial__pulse--delayed {
+  animation-delay: -2.6s;
+}
+
+.celestial__pulse--late {
+  animation-delay: -4.8s;
+}
+
+.celestial__orbit-system {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestial-spin 110s linear infinite;
+}
+
+.celestial__orbit-system--reverse {
+  animation-duration: 150s;
+  animation-direction: reverse;
+}
+
+.celestial__orbit-turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestial-spin 140s linear infinite;
+}
+
+@keyframes celestial-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes celestial-pulse {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes celestial-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial__breathe,
+  .celestial__pulse,
+  .celestial__star-pulse,
+  .celestial__orbit-system,
+  .celestial__orbit-turn {
+    animation: none;
+  }
+
+  .celestial__trajectory {
+    stroke-dashoffset: 0;
+  }
+}

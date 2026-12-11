@@ -1,0 +1,187 @@
+.welcome {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(2.5rem, 8vh, 6rem) var(--page-gutter);
+  overflow: hidden;
+}
+
+/*
+ * Velo local detrás del texto: oscurece ligeramente el centro para mejorar la
+ * legibilidad sin ocultar las estrellas ni las nebulosas del fondo.
+ */
+.welcome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 56% 48% at 50% 52%,
+    rgba(8, 11, 25, 0.6) 0%,
+    rgba(8, 11, 25, 0.26) 55%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.welcome__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vh, 1.4rem);
+  width: min(100%, 46rem);
+  text-align: center;
+}
+
+/* El tamaño del contenedor define la escala de toda la composición lunar. */
+.welcome__moon {
+  flex: none;
+  width: clamp(7.5rem, 10.5vw, 10rem);
+  aspect-ratio: 1;
+  margin-bottom: clamp(0.25rem, 1vh, 0.75rem);
+}
+
+.welcome__eyebrow {
+  color: var(--color-rose);
+  font-family: var(--font-body);
+  font-size: clamp(0.66rem, 1.2vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.welcome__title {
+  color: var(--color-warm-white);
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-shadow: 0 0 4rem rgba(128, 100, 188, 0.45);
+}
+
+/*
+ * El foco se traslada al título para que los lectores de pantalla anuncien la
+ * nueva pantalla. Al no ser un control interactivo, no se dibuja un anillo.
+ */
+.welcome__title:focus,
+.welcome__title:focus-visible {
+  outline: none;
+}
+
+.welcome__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(13rem, 68%);
+  height: 0.85rem;
+  color: var(--color-rose);
+}
+
+.welcome__divider::before,
+.welcome__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: 0.5;
+}
+
+.welcome__divider::after {
+  transform: scaleX(-1);
+}
+
+.welcome__divider-mark {
+  width: 0.32rem;
+  height: 0.32rem;
+  flex: none;
+  background: currentColor;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0.6rem rgba(221, 169, 207, 0.75);
+}
+
+.welcome__message {
+  max-width: 32rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.55;
+  text-shadow: 0 2px 1.5rem rgba(8, 11, 25, 0.75);
+}
+
+.welcome .journey-button {
+  margin-top: clamp(0.35rem, 1.5vh, 1rem);
+}
+
+.welcome__secondary {
+  margin-top: clamp(0.25rem, 1vh, 0.75rem);
+  color: var(--color-text-subtle);
+  font-size: clamp(0.66rem, 1.3vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  line-height: 1.5;
+  text-shadow: 0 2px 1.25rem rgba(8, 11, 25, 0.8);
+  text-transform: uppercase;
+}
+
+@media (max-width: 30rem) {
+  .welcome {
+    padding-block: 3rem;
+  }
+
+  .welcome__content {
+    gap: 0.9rem;
+  }
+
+  .welcome__moon {
+    width: clamp(5.3rem, 26vw, 7.5rem);
+  }
+
+  .welcome__message {
+    max-width: 22rem;
+  }
+
+  .welcome__secondary {
+    letter-spacing: 0.2em;
+  }
+}
+
+/*
+ * Pantallas de poca altura (móvil en horizontal, portátiles pequeños):
+ * se reduce la escala y el espaciado sin ocultar contenido. Si aun así no
+ * cabe, el documento permite desplazamiento vertical natural.
+ */
+@media (max-height: 34rem) {
+  .welcome {
+    padding-block: clamp(1.25rem, 5vh, 2rem);
+  }
+
+  .welcome__content {
+    gap: clamp(0.45rem, 1.4vh, 0.8rem);
+  }
+
+  .welcome__moon {
+    width: clamp(5.5rem, 22vh, 8rem);
+    margin-bottom: 0;
+  }
+
+  .welcome__title {
+    font-size: clamp(2rem, 8vh, 3rem);
+  }
+
+  .welcome__divider {
+    width: min(10rem, 50%);
+  }
+
+  .welcome__message {
+    max-width: 36rem;
+    font-size: clamp(1rem, 3vh, 1.2rem);
+  }
+}

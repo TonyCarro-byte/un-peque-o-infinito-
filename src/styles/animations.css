@@ -1,0 +1,30 @@
+/*
+ * Animaciones y transiciones compartidas de la interfaz.
+ * Las animaciones del fondo espacial viven en UniverseBackground.css y las de
+ * la luna en Moon.css.
+ */
+
+/*
+ * Velo luminoso que cubre la pantalla durante el cambio entre la bienvenida y
+ * la narrativa del viaje. GSAP controla su opacidad.
+ */
+.journey-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(244, 238, 232, 0.3) 0%,
+      rgba(221, 169, 207, 0.2) 26%,
+      rgba(128, 100, 188, 0.16) 52%,
+      transparent 74%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(32, 22, 56, 0.16),
+      rgba(8, 11, 25, 0.42) 82%
+    );
+}

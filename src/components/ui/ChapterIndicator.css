@@ -1,0 +1,144 @@
+.chapter-indicator {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.75rem, 2vw, 2rem);
+  z-index: 10;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.chapter-indicator__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  list-style: none;
+}
+
+/* Línea vertical tenue que une los capítulos. */
+.chapter-indicator__list::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(221, 169, 207, 0.22) 18%,
+    rgba(128, 100, 188, 0.28) 50%,
+    rgba(221, 169, 207, 0.22) 82%,
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.chapter-indicator__item {
+  position: relative;
+}
+
+.chapter-indicator__button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  pointer-events: auto;
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    opacity var(--transition-base);
+  opacity: 0.62;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.chapter-indicator__glyph {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .chapter-indicator__button:hover {
+    opacity: 0.9;
+    color: var(--color-warm-white);
+    border-color: rgba(221, 169, 207, 0.3);
+  }
+}
+
+.chapter-indicator__button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.chapter-indicator__button--active {
+  border-color: rgba(221, 169, 207, 0.52);
+  background: rgba(128, 100, 188, 0.16);
+  color: var(--color-warm-white);
+  box-shadow:
+    0 0 1.4rem rgba(221, 169, 207, 0.22),
+    inset 0 0 0.8rem rgba(128, 100, 188, 0.16);
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.chapter-indicator__button:active {
+  transform: scale(0.96);
+}
+
+.chapter-indicator__button--active:active {
+  transform: scale(1.04);
+}
+
+.chapter-indicator__button--active .chapter-indicator__glyph {
+  text-shadow: 0 0 0.6rem rgba(221, 169, 207, 0.6);
+}
+
+@media (max-width: 56.25rem) {
+  .chapter-indicator {
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .chapter-indicator__list {
+    gap: 0.25rem;
+  }
+
+  /*
+   * El glifo se mantiene pequeño, pero el botón conserva un área táctil real de
+   * 44 × 44 px. El espacio vertical resultante cabe en los seis viewports
+   * validados, incluido el móvil en horizontal.
+   */
+  .chapter-indicator__button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .chapter-indicator__glyph {
+    font-size: 0.56rem;
+  }
+}
+
+/* El estado activo se distingue por borde, fondo y brillo, sin escalado. */
+@media (prefers-reduced-motion: reduce) {
+  .chapter-indicator__button,
+  .chapter-indicator__button--active,
+  .chapter-indicator__button:active,
+  .chapter-indicator__button--active:active {
+    transform: none;
+  }
+}

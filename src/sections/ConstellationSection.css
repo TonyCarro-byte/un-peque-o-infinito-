@@ -1,0 +1,268 @@
+.constellation {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(2.25rem, 4.5vh, 3.5rem);
+  padding-left: var(--page-gutter);
+  /* Reserva espacio para el indicador fijo sin tapar la constelación. */
+  padding-right: calc(var(--page-gutter) + 3rem);
+}
+
+.constellation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 58% 48% at 50% 30%,
+      rgba(128, 100, 188, 0.26) 0%,
+      rgba(128, 100, 188, 0.08) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 42% 34% at 78% 62%,
+      rgba(221, 169, 207, 0.1) 0%,
+      transparent 80%
+    );
+}
+
+.constellation__inner {
+  display: grid;
+  gap: clamp(0.9rem, 1.8vh, 1.5rem);
+  width: min(100%, 78rem);
+}
+
+.constellation__header {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.constellation__prelude {
+  color: rgba(221, 169, 207, 0.74);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.constellation__eyebrow {
+  margin-top: 0.8rem;
+  color: var(--color-rose);
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 1vw, 0.74rem);
+  font-weight: 400;
+  letter-spacing: 0.36em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.constellation__title {
+  margin-top: 0.65rem;
+  color: var(--color-warm-white);
+  font-size: var(--font-size-section-title);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-shadow: 0 0 3.5rem rgba(128, 100, 188, 0.35);
+}
+
+.constellation__title:focus,
+.constellation__title:focus-visible {
+  outline: none;
+}
+
+.constellation__intro {
+  max-width: 34rem;
+  margin: clamp(0.85rem, 1.8vh, 1.2rem) auto 0;
+  color: var(--color-text-body);
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-intro);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.constellation__progress {
+  display: flex;
+  justify-content: center;
+}
+
+.constellation__stage {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.constellation__map-column {
+  width: min(100%, 38rem);
+  min-width: 0;
+  justify-self: center;
+}
+
+.constellation__panel-column {
+  width: min(100%, 24rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.constellation__completion {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-top: clamp(0.75rem, 1.5vh, 1.25rem);
+  text-align: center;
+  animation: constellation-completion-in 700ms var(--ease-out) 1;
+}
+
+.constellation__completion-mark {
+  display: block;
+  width: 2.75rem;
+  height: 1px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(221, 169, 207, 0.62),
+    transparent
+  );
+}
+
+.constellation__completion-title {
+  color: var(--color-warm-white);
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.08;
+  text-shadow: 0 0 2.8rem rgba(221, 169, 207, 0.32);
+}
+
+.constellation__completion-message {
+  margin-top: 0.6rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+@keyframes constellation-completion-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .constellation__stage {
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.75fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .constellation__panel-column {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 56.25rem) {
+  .constellation {
+    padding-block: clamp(2.25rem, 5vh, 3.25rem);
+    /* Mantiene libre la franja del indicador, ahora con áreas táctiles de 44 px. */
+    padding-right: calc(var(--page-gutter) + 2.75rem);
+  }
+
+  .constellation__inner {
+    gap: clamp(0.9rem, 2.2vh, 1.35rem);
+  }
+
+  .constellation__stage {
+    gap: clamp(1.25rem, 3vh, 2rem);
+  }
+}
+
+@media (max-height: 34rem) and (min-width: 48rem) {
+  .constellation__stage {
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.7fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .constellation__panel-column {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .constellation__title {
+    font-size: var(--font-size-section-title-mobile);
+  }
+
+  .constellation__intro {
+    font-size: var(--font-size-section-intro-mobile);
+  }
+
+  .constellation__completion-title {
+    font-size: 1.8rem;
+  }
+
+  .constellation__completion-message {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 34rem) {
+  .constellation {
+    padding-block: clamp(2rem, 7vh, 3rem);
+  }
+
+  .constellation__inner {
+    gap: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  .constellation__title {
+    font-size: clamp(1.9rem, 7vh, 2.8rem);
+  }
+
+  .constellation__intro {
+    margin-top: 0.55rem;
+    font-size: clamp(0.98rem, 3.2vh, 1.15rem);
+  }
+
+  .constellation__stage {
+    gap: 1.25rem;
+  }
+}
+
+/*
+ * El parpadeo de las estrellas pendientes y la celebración se pausan cuando la
+ * constelación sale del viewport. El estado y las conexiones no cambian.
+ */
+.constellation:not(.constellation--visible)
+  .constellation-star--pending
+  .constellation-star__glyph,
+.constellation:not(.constellation--visible)
+  .constellation-map--complete
+  .constellation-map__aura,
+.constellation:not(.constellation--visible)
+  .constellation-map--complete
+  .constellation-map__spark {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation__completion {
+    animation: none;
+  }
+}

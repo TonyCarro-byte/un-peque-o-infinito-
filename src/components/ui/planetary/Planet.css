@@ -1,0 +1,55 @@
+.planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.planet__halo {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--planet-glow, #dda9cf) 34%, transparent) 0%,
+    color-mix(in srgb, var(--planet-glow, #dda9cf) 12%, transparent) 44%,
+    transparent 70%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.planet__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/*
+ * El halo respira muy lentamente. Es la única animación del gráfico y se
+ * desactiva con movimiento reducido desde la sección.
+ */
+.planet--halo .planet__halo {
+  animation: planet-halo-breathe 8s ease-in-out infinite;
+}
+
+@keyframes planet-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+    scale: 0.98;
+  }
+
+  50% {
+    opacity: 0.86;
+    scale: 1.03;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet--halo .planet__halo {
+    animation: none;
+  }
+}
